@@ -7,7 +7,6 @@ from pydantic import BaseModel, ConfigDict, Field
 class RoiCalculationCreate(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
-    org_name: str = Field(min_length=1, max_length=200)
     project_name: str = Field(min_length=1, max_length=200)
     upfront_cost: float = Field(ge=0)
     monthly_operating_cost: float = Field(ge=0)

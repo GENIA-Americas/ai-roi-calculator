@@ -21,14 +21,20 @@ Docs at http://127.0.0.1:8000/docs
 ```bash
 pytest tests/ -v
 ```
-7/7 tests pass as of last verified run.
+9/9 tests pass as of last verified run.
+
+## Auth
+All endpoints require an `X-API-Key` header. Keys are configured via the `API_KEYS`
+env var as `key1:org_one,key2:org_two` — each key authenticates its caller as exactly
+one org, and reads/writes are scoped to that org.
 
 ## API
 - `POST /roi` — submit upfront cost, monthly operating cost, monthly benefit, time
   horizon, and optional annual discount rate. Returns net benefit, ROI %, payback period
-  (null if the project never turns net-positive), and NPV.
-- `GET /roi/{id}` — retrieve one calculation.
-- `GET /roi` — list all.
+  (null if the project never turns net-positive), and NPV. Org name is derived from your
+  API key, not sent in the request body.
+- `GET /roi/{id}` — retrieve one calculation belonging to your org.
+- `GET /roi` — list calculations belonging to your org.
 - `GET /health`
 
 ## Calculation notes
